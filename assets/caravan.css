@@ -33,6 +33,12 @@ html,body{margin:0;height:100%;background:#1a1420;overflow:hidden}
 .box a,.journal a{color:#a8452f}
 .box .more{position:absolute;right:12px;bottom:6px;font-size:20px;animation:blink 1s steps(2) infinite;opacity:0}
 .box.done .more{opacity:1}
+.box .acts{display:none;flex-wrap:wrap;gap:10px;margin-top:12px}
+.box.camp .acts{display:flex}
+.box.camp .more{display:none}
+.box .acts button{font:400 20px/1 VT323,monospace;color:var(--ink);background:#fff8ea;border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(30,18,24,.45);padding:4px 12px 5px;cursor:pointer}
+.box .acts button:first-child,.box .acts button:hover{background:#e8a33a}
+.box .acts button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(30,18,24,.45)}
 @keyframes blink{50%{visibility:hidden}}
 .bigmap{position:absolute;inset:0;background:rgba(20,14,24,.6);display:none;align-items:flex-start;justify-content:center;padding:20px 20px var(--boxroom);box-sizing:border-box;z-index:5;--boxroom:184px}
 /* with the big map open, the story box stays in front of it, in the room left below the map */
@@ -96,6 +102,7 @@ html,body{margin:0;height:100%;background:#1a1420;overflow:hidden}
   .box{bottom:14px;padding:10px 12px 12px}.box .b{font-size:20px;min-height:40px}.box .t strong{font-size:16px}.box .t em{font-size:16px}
   .bigmap{--boxroom:150px}
   .journal .e{grid-template-columns:1fr}
+  .box .acts{gap:8px;margin-top:8px}.box .acts button{font-size:17px;padding:3px 8px 4px}
 }
 /* phones on their side: everything slimmer so the scene stays in view */
 @media (max-height:500px) and (orientation:landscape){
@@ -103,6 +110,7 @@ html,body{margin:0;height:100%;background:#1a1420;overflow:hidden}
   .top{top:10px;right:12px;gap:8px}.mm{width:150px}.yrs{display:none}
   .ctl{gap:6px}.ctl button{font-size:15px;padding:2px 7px 3px}.px{height:11px}
   .box{bottom:8px;padding:6px 12px 8px;width:min(560px,calc(100% - 32px))}.box .b{font-size:17px;min-height:0}.box .t{margin-bottom:2px}.box .t strong,.box .t em{font-size:14px}
+  .box .acts{margin-top:6px;gap:6px}.box .acts button{font-size:15px;padding:2px 7px 3px}
 }
 @media (max-height:500px){
   .bmp{padding:10px 14px}.bmp h2{font-size:16px;margin-bottom:6px}.bmp .x{font-size:16px;padding:0 6px}.bmp .hint{display:none}

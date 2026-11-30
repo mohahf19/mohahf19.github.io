@@ -12,8 +12,8 @@
 window.STORY = {
   stops: [
     { sign: '', title: 'Camp', when: 'tonight',
-      text: 'Hi, I\'m Mohamad, a machine learning engineer. Pull up a seat by the fire. Click and we\'ll ride through the road so far, or <a href="#" data-journal>read the journal</a>.',
-      back: 'And we\'re back at the fire. Building something with LLMs that has to survive production? <a href="mailto:mohahf19@gmail.com">Write to me</a>. Click to ride again, or <a href="#" data-journal>read the journal</a>.' },
+      text: 'Hi, I\'m Mohamad, a machine learning engineer. Pull up a seat by the fire. We can ride the road so far stop by stop, or you can skip straight to the journal and read it all on one page.',
+      back: 'And we\'re back at the fire. Building something with LLMs that has to survive production? <a href="mailto:mohahf19@gmail.com">Write to me</a>. Or ride again, or read the journal.' },
     { sign: '2017', title: 'Bilkent University', when: 'Ankara, 2017–2021', text: 'Computer engineering, with mathematics as a second major. Top 3% of my class, and first in maths.' },
     { sign: '2020', title: 'Çiçek Lab', when: 'Ankara, 2020', text: 'Interpretable machine learning for genomics. My first paper, published in <a href="https://doi.org/10.1093/bioinformatics/btab803" target="_blank" rel="noopener">Bioinformatics</a>.' },
     { sign: '2021', title: 'Near Space Labs', when: 'Barcelona, 2021–2022', text: 'Deep learning on aerial imagery taken from high-altitude balloons. Automated checks for blur and clouds cut manual review by 83%.' },

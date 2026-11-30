@@ -983,7 +983,7 @@ function showStop(k) {
   if (chap(k) === 0 && k > 0) track('lap', 'rode a full lap');
   bt.textContent = s.title.toUpperCase(); bw.textContent = s.when;
   fullHTML = chap(k) === 0 && k > 0 ? s.back : s.text; typed = 0; typing = true; bb.innerHTML = '';
-  box.classList.add('on'); box.classList.remove('done');
+  box.classList.add('on'); box.classList.remove('done'); box.classList.toggle('camp', chap(k) === 0);
 }
 function hideStop() { if (shown === null) return; shown = null; typing = false; box.classList.remove('on'); }
 function finishTyping() { typing = false; bb.innerHTML = fullHTML; box.classList.add('done'); }
@@ -1256,11 +1256,16 @@ function soundTick(dt) {
 const sndBtn = document.getElementById('b-snd');
 function setSound(on) {
   if (on && !soundStart()) return;
-  SND.on = on; sndBtn.setAttribute('aria-pressed', on);
+  SND.on = on; sndBtn.setAttribute('aria-pressed', on); cSnd.setAttribute('aria-pressed', on); cSnd.textContent = 'sound: ' + (on ? 'on' : 'off');
   if (!on && SND.ctx) SND.ctx.suspend();
   if (on) track('sound', 'turned the sound on');
 }
+const cSnd = document.getElementById('c-snd');
 sndBtn.onclick = () => setSound(!SND.on);
+cSnd.onclick = () => setSound(!SND.on);
+// the camp's own choices, so nobody has to guess that clicking rides on
+document.getElementById('c-ride').onclick = () => { if (typing) finishTyping(); next(); };
+document.getElementById('c-jr').onclick = () => journal(true);
 document.addEventListener('visibilitychange', () => { if (SND.ctx && SND.on) document.hidden ? SND.ctx.suspend() : SND.ctx.resume(); });
 
 let last = performance.now();
